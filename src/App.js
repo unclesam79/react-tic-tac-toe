@@ -30,7 +30,6 @@ function Board({xIsNext, squares, onPlay, winSquares}) {
       loc.push(2);
       loc.push(i % 3);
     }
-    console.log(loc);
     onPlay([...nextSquares, loc]);
   }
 
@@ -110,12 +109,20 @@ export default function Game() {
   }
 
   const moves = history.map((squares, move) => {
-    if (move === currentMove) {
-      return (
-        <li key={move}>
-          You are at move # {move}! ({squares[squares.length-1][0]}, {squares[squares.length-1][1]})
-        </li>
-      )
+    if (squares[squares.length-1]) {
+      if ((squares.length) > 0) {
+        return (
+          <li key={move}>
+            You are at move # {move}! ({squares[squares.length-1][0]}, {squares[squares.length-1][1]})
+          </li>
+        )
+      } else {
+        return (
+          <li key={move}>
+            You are at move # {move}!
+          </li>
+        )
+      }
     }
     let description;
     if (move > 0) {
